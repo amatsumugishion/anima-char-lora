@@ -14,8 +14,8 @@ Claude Code に任せて、**Anima（anima-base）のキャラ LoRA** を作る�
 | もの | 確かめた版 |
 |---|---|
 | Windows・NVIDIA GPU（VRAM 16GB で確かめた） | 学習のピーク VRAM 7GB |
-| [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)（`--api` で起動） | 生成と評価に使う |
-| Anima のモデル一式 | anima-base-v1.0・qwen_3_06b_base・qwen_image_vae |
+| [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)（**`--api` 付きで起動**。下の注意） | 生成と評価に使う |
+| Anima のモデル一式（[circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima) の `split_files/` の下。非商用ライセンス） | `diffusion_models/anima-base-v1.0`・`text_encoders/qwen_3_06b_base`・`vae/qwen_image_vae`（どれも .safetensors） |
 | [kohya-ss/sd-scripts](https://github.com/kohya-ss/sd-scripts) | v0.13.1（`anima_train_network.py`・`--run_control`） |
 | Python 3.10 以上と Pillow | スクリプトを動かす |
 | Claude Code | 手順を進める |
@@ -43,15 +43,38 @@ ComfyUI だけの環境や、SDXL など別のモデルの LoRA は試してい�
 
 ## はじめ方
 
-1. このリポジトリを置き、`config.example.json` を `config.json` にコピーして、Forge Neo・sd-scripts・モデルの場所を書き換えます。
+> **⚠ Forge Neo は `--api` を付けて起動してください。** このリポジトリは Forge Neo に API で生成を頼みます。普通に起動しただけでは画面は使えても API が無く、生成が始まりません。
+> - 普通の Forge Neo：`webui-user.bat` の `set COMMANDLINE_ARGS=` を `set COMMANDLINE_ARGS=--api` にする
+> - かんたん導入版（EasyForgeNeo）：`ForgeNeo.bat` の `set COMMANDLINE_ARGS=...` の行に `--api` を足す
+> - 寝ている間に動かす（完全自動）なら、さらに `--api-server-stop` も足す（Claude Code が学習の前に閉じて、後で起動し直せるように）
+> - 確かめ方：ブラウザで `http://127.0.0.1:<ポート>/docs` を開いて、API の一覧が出れば OK
+
+1. このリポジトリを置き、`config.example.json` を `config.json` にコピーします。場所の書き換えは Claude Code に頼めます（Forge Neo が動いていれば、API からモデルの場所を読めます）。
 2. Forge Neo を `--api` 付きで起動します（Anima のモデルを選んでおく）。
 3. このフォルダで Claude Code を開き、「キャラ LoRA を作りたい」と話しかけます。
-   - `.claude/skills/anima-char-lora/SKILL.md` が自動で読み込まれ、キャラを受け取るところから始まります。
-   - キャラは**参考の絵・プロンプト・文章のどれでも**渡せます（絵は特徴を読み取るために使い、学習画像は Anima が描き直します）。
+   - `.claude/skills/anima-char-lora/SKILL.md` が自動で読み込まれます。
+   - 最初にまとめて聞かれます：
+     - 進め方：確認しながら／**完全自動**（キャラを決めたら、あとは Claude Code が全部決める。寝ている間に動かせる）
+     - トリガー：自分で決めるか、Claude Code に決めてもらうか
+     - 途中経過（epoch ごとの変化）を見たいか、LoRA ができればよいか
+     - 1構図あたりの枚数（既定6枚。1枚15秒なら約1時間。PC で変わります）
+     - 画像を選ぶのが Claude Code か自分か（自分で選ぶなら、選別ページがブラウザで自動で開きます）
+     - 学習の長さ：本番か、手順を試すだけの短い学習か
+   - キャラは**参考の絵・プロンプト・文章のどれでも**渡せます。決まっていなければ案を出してもらえます（絵は特徴を読み取るために使い、学習画像は Anima が描き直します）。
    - 本番の前に、基準の構図を数枚作って見た目を確かめます。
-   - 最初に3つ聞かれます：目的（LoRA が欲しいだけ／記事・検証にしたい）、1構図あたりの枚数（既定6枚）、画像を選ぶのが Claude Code か自分か。
-   - 「LoRA が欲しいだけ」なら、学習中は始まり・終わり・困ったときだけ知らせ、最後に使うファイルと呼び方を伝えます。epoch ごとの途中経過や比較の一覧は、聞いたときだけ出します。
-   - 候補が全部弱い構図があると、作り直すか・今の中から選ぶか・構図を変えるかを聞かれます。
+   - 途中経過を見ないなら、学習中は始まり・終わり・困ったときだけ知らせ、最後に使うファイルと呼び方を伝えます。
+   - 確認しながらのときは、候補が全部弱い構図があると、作り直すか・今の中から選ぶか・構図を変えるかを聞かれます。
+
+## 完全自動モード（寝ている間に動かす）
+
+キャラ・トリガー・見た目の確かめまでを起きているうちに済ませれば、あとは Claude Code が選別・作り直し・キャプション・学習・評価・epoch 選びまで決めて進めます（4時間ほど。PC で変わります）。朝に、できた LoRA と「自動で決めたことの一覧」が届きます。
+
+寝る前に、次を用意してください（詳しくは [.claude/skills/anima-char-lora/references/full_auto.md](.claude/skills/anima-char-lora/references/full_auto.md)）。
+
+- Forge Neo を `--api --api-server-stop` 付きで起動できるようにする（Claude Code が `scripts/forge_ctl.py` で閉じたり起動し直したりします）。
+- **Claude Code が許可を聞いて止まらないようにする。** 途中で許可の確認が出ると、朝まで進みません。Claude Code の権限の設定で、このフォルダでの Python などのコマンドを許可してください（どこまで許すかはご自身で決めてください）。
+- PC がスリープしない・自動で再起動しない設定にする。ほかに VRAM を使うアプリ（A1111 など）は閉じておく。
+- Claude Code の窓は閉じない。
 
 ## 自分で動かす場合
 
@@ -65,7 +88,9 @@ python scripts/grid.py projects/my_char/gen sheet.png --only 顔01         # （
 python scripts/make_dataset.py projects/my_char --draft                   # 一般タグの下書き → 画像を見て直す
 python scripts/make_dataset.py projects/my_char                           # dataset/ に画像とキャプション
 python scripts/make_train_config.py projects/my_char
+python scripts/forge_ctl.py stop                                          # 学習の前に Forge Neo を閉じる（--api-server-stop 付きで起動したとき）
 python scripts/start_train.py projects/my_char --name my_char_v1 --dry-run
+python scripts/forge_ctl.py start                                         # 学習の後に起動し直す（config.json の forge_start）
 python scripts/convert_for_forge.py projects/my_char --name my_char_v1 --epochs 5,8,10
 python scripts/build_eval.py projects/my_char --name my_char_v1 --epochs 5,8,10
 python scripts/eval_sheet.py projects/my_char/eval/epochs
@@ -76,8 +101,8 @@ python scripts/eval_sheet.py projects/my_char/eval/epochs
 | 場所 | 中身 |
 |---|---|
 | `.claude/skills/anima-char-lora/SKILL.md` | Claude Code 用の手順 |
-| `.claude/skills/anima-char-lora/references/` | 資料：キャラの受け取り方（character_intake）、学習画像の構図とプロンプトの意図（dataset_design）、キャプションの方針（caption_policy）と調査・出典（caption_research）、学習（training）、Forge Neo（forge_neo）、評価（evaluation） |
-| `scripts/` | 生成・選別・キャプション・学習・変換・評価のスクリプト |
+| `.claude/skills/anima-char-lora/references/` | 資料：キャラの受け取り方（character_intake）、学習画像の構図とプロンプトの意図（dataset_design）、キャプションの方針（caption_policy）と調査・出典（caption_research）、学習（training）、Forge Neo の `--api` と起動・終了（forge_neo）、評価（evaluation）、完全自動モード（full_auto） |
+| `scripts/` | 生成・選別・キャプション・学習・変換・評価のスクリプト。`forge_ctl.py` は Forge Neo の起動・終了 |
 | `templates/compositions_38.json` | 38構図（顔アップ8・上半身12・全身18、後ろ姿あり、いつもの服27）。各行に狙い（intent） |
 | `templates/character.template.json` | キャラ設定のひな形 |
 | `examples/` | 作例のキャラ設定 |

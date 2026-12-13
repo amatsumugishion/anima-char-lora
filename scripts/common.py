@@ -4,6 +4,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SAFE_NEG = ["nsfw", "nude", "underwear", "lingerie", "bra", "panties", "cleavage", "swimsuit"]
 
 
 def load_json(path):
@@ -32,7 +33,7 @@ class Project:
         self.dir = os.path.abspath(path)
         cpath = os.path.join(self.dir, "character.json")
         if not os.path.exists(cpath):
-            sys.exit(f"{cpath} がありません。templates/character.example.json をコピーして書き換えてください。")
+            sys.exit(f"{cpath} がありません。templates/character.template.json をコピーして書き換えてください（書き方は .claude/skills/anima-char-lora/references/character_intake.md）。")
         self.char = load_json(cpath)
         self.trigger = self.char["trigger"]
 
@@ -47,6 +48,13 @@ class Project:
     @property
     def negative(self):
         return self.char["negative"]
+
+    @property
+    def safe_negative(self):
+        """服を書かないプロンプト（学習サンプル・評価）用。safe だけでは下着姿が出たので際どいタグも消す。"""
+        have = {t.strip() for t in self.negative.split(",")}
+        add = [t for t in SAFE_NEG if t not in have]
+        return self.negative + (", " + ", ".join(add) if add else "")
 
     def outfit(self, slot):
         return self.char["outfits"][slot]

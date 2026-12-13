@@ -57,7 +57,7 @@ def cap_tags(o, dist):
     return t.get(dist) or t["upper"]
 
 
-tail = f" --n {P.negative}"
+tail = f" --n {P.safe_negative}"  # 0・4 番は服を書かないので、際どいタグもネガティブに入れる
 S = lambda w, h, d, s=30: f" --w {w} --h {h} --d {d} --s {s} --l 4"  # noqa: E731
 lines = [
     f"{H}, {T}, upper body, looking at viewer, smile, white background" + tail + S(1024, 1024, 1111),

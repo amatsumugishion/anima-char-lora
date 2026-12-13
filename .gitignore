@@ -1,5 +1,6 @@
 # PC ごとの場所
 config.json
+.forge_ctl.pid
 
 # キャラごとの作業（画像・学習結果）
 projects/*

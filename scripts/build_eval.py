@@ -39,7 +39,7 @@ ap.add_argument("--epoch", type=int, default=10)
 ap.add_argument("--weight", default="1")
 a = ap.parse_args()
 P = Project(a.project)
-T, H, NEG = P.trigger, P.head, P.negative
+T, H, NEG = P.trigger, P.head, P.safe_negative  # LoRA なし・トリガーだけの行は服を書かないので際どいタグも消す
 lora = lambda e: f" <lora:{a.name}_e{e:02d}_comfy:{a.weight}>"  # noqa: E731
 jobs, sheets = [], {}
 

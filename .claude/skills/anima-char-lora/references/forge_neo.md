@@ -2,7 +2,7 @@
 
 ## 生成の条件
 
-- API：`<forge_url>/sdapi/v1/txt2img`（A1111 互換。起動オプションに `--api`）。
+- API：`<forge_url>/sdapi/v1/txt2img`（A1111 互換。起動オプションに `--api` が要る。下の節）。
 - ER SDE / Beta / 30 steps / CFG 4（config.json の `gen` で変えられる）。サイズは顔・上半身 1024×1024、全身 832×1216。
 - 生成の前に `/sdapi/v1/options` の `sd_model_checkpoint` が Anima か確かめる。違うなら config.json の `forge_checkpoint` にモデル名を書くと、生成ごとに切り替える。
 - 同じ seed・同じ条件なら、同じ画像がバイト単位で再現する（2026-12-13 に確かめた）。
@@ -13,12 +13,31 @@
 - 置き場所は Forge Neo の `Model/Lora/` の下（サブフォルダでもよい）。置いたら `POST /sdapi/v1/refresh-loras` → `GET /sdapi/v1/loras` で一覧に出たか確かめる。
 - プロンプトに `<lora:<ファイル名>:1>`。効いたかは、生成の記録（log.jsonl の infotext）に `Lora hashes` があるかで確かめる。
 
-## 起動（Windows・Claude Code から裏で起動するとき）
+## `--api` が要る（普通に起動しただけでは使えない）
 
-- 配布の `ForgeNeo.bat` を Claude Code から起動すると `'webui.bat' is not recognized` で止まることがある。
-- 環境変数を設定して `webui.bat` を直接呼ぶと動いた（作業フォルダは `sd-webui-forge-neo`、ウィンドウは最小化）。
+このリポジトリは Forge Neo に API で生成を頼むので、起動オプションに **`--api`** が要る。付けずに起動すると、画面は普通に使えても `/sdapi/v1/...` が答えない（404 か接続できない）。
+
+- 確かめ方：`curl -s <forge_url>/sdapi/v1/options` が JSON を返すか。ブラウザで `<forge_url>/docs` を開いて API の一覧が出るかでもよい。
+- 足し方（起動用の bat の `COMMANDLINE_ARGS` に足す）：
+  - 普通の Forge Neo：`webui-user.bat` の `set COMMANDLINE_ARGS=` を `set COMMANDLINE_ARGS=--api` にする。
+  - かんたん導入版（EasyForgeNeo）：`ForgeNeo.bat` の `set COMMANDLINE_ARGS=...` の行に `--api` を足す。
+- 完全自動で閉じる・起動し直すなら、`--api-server-stop` も足す（`/sdapi/v1/server-kill` で閉じられるようになる）。
+- ポート：普通は 7860、EasyForgeNeo の例は `--port 7861`。A1111 も 7860 を使うので、`config.json` の `forge_url` と合わせる。
+
+## 起動・終了を Claude Code からする（scripts/forge_ctl.py）
+
+`config.json` の `forge_start` に、cmd で実行する1行を書くと、`forge_ctl.py start` で起動（最小化）、`stop` で閉じられる。`status` で動いているか・モデル・API で閉じられるか・VRAM が分かる。
+
+- 配布の `ForgeNeo.bat` などをそのまま呼ぶと `'webui.bat' is not recognized` で止まることがある。**環境変数を設定して `webui.bat` をフルパスで呼ぶ**と動いた（`call webui.bat` と書くと、新しい窓では同じ症状で止まった）。
+- EasyForgeNeo（作者の PC で確かめた。`<forge>` は EasyForgeNeo のフォルダ。JSON に書くときは `\` を `\\`、`"` を `\"` にする）：
   ```
-  cmd /c "chcp 65001 >NUL & set "COMMANDLINE_ARGS=--port 7861 --api --uv" & set "PYTHON=<forge>\sd-webui-forge-neo\venv\Scripts\python.exe" & set "VENV_DIR=<forge>\sd-webui-forge-neo\venv" & set "PATH=<forge>\EasyTools\Uv\env;%PATH%" & call <forge>\sd-webui-forge-neo\webui.bat"
+  chcp 65001 >NUL & set "COMMANDLINE_ARGS=--port 7861 --api --api-server-stop --uv" & set "PYTHON=<forge>\sd-webui-forge-neo\venv\Scripts\python.exe" & set "VENV_DIR=<forge>\sd-webui-forge-neo\venv" & set "PATH=<forge>\EasyTools\Uv\env;%PATH%" & cd /d <forge>\sd-webui-forge-neo & call <forge>\sd-webui-forge-neo\webui.bat
   ```
-- 約3分で API が 200 を返す。起動中の llama-cpp-python の警告は本体に影響しない。
-- 学習の前には Forge Neo を閉じてもらう（VRAM を空ける）。
+- 普通の Forge Neo（試していない。まず `forge_ctl.py start` で1回確かめる）：
+  ```
+  set "COMMANDLINE_ARGS=--api --api-server-stop" & cd /d <forge> & call <forge>\webui.bat
+  ```
+- 起動は2回目以降20秒ほど（初回やモデルを替えた後は3分ほど）。起動中の llama-cpp-python の警告は本体に影響しない。
+- `webui.bat` は Python が終わると `pause` で止まるので、`forge_ctl.py start` で開いた窓は `stop` のときに一緒に閉じる（記録は `.forge_ctl.pid`）。
+- Forge Neo を閉じたり起動し直したりすると、開いていたブラウザのタブに「Connection to backend API service failed」（拡張機能 prompt-all-in-one）などが出る。サーバーが止まった・替わっただけなので、タブを再読み込みすれば直る。
+- 学習の前には Forge Neo を閉じる（VRAM を空ける）。ユーザーが開いたものは許可を取ってから。
