@@ -1,0 +1,27 @@
+Copyright (c) 2026 amatsumugishion
+
+This repository (scripts, documents, templates and examples) is licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/
+Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You may copy, redistribute and adapt this material for non-commercial purposes,
+provided that you give appropriate credit (amatsumugishion), provide a link to the
+license, and indicate if changes were made.
+
+This license does not cover the Anima model, sd-scripts, Forge Neo or any other
+third-party software or model. LoRA weights and images made with this repository are
+derived from the Anima model and are governed by the Anima license
+(CircleStone Labs Non-Commercial License):
+https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md
+
+---
+
+このリポジトリ（スクリプト・手順書・資料・テンプレート・作例）は、
+クリエイティブ・コモンズ 表示 - 非営利 4.0 国際（CC BY-NC 4.0）で提供します。
+非営利の目的なら、コピー・再配布・改変ができます。そのときは作者名（amatsumugishion）と
+ライセンスへのリンクを示し、改変したならそのことを書いてください。
+
+Anima のモデル・sd-scripts・Forge Neo などはこのライセンスの対象外です。
+このリポジトリで作った LoRA と画像は Anima のモデルから作られるので、
+Anima のライセンス（CircleStone Labs Non-Commercial License）に従います。

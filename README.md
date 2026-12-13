@@ -130,3 +130,12 @@ python scripts/eval_sheet.py projects/my_char/eval/epochs
 - [キャラLoRA学習画像35枚分のプロンプト公開｜顔・上半身・全身の配分解説](https://note.com/sd1111sdxl_lab/n/n69331eb3197d)
 - [【Anima】キャラLoRAは35枚でも作れる？実際に作って検証してみた](https://note.com/sd1111sdxl_lab/n/n8fce6bb6c869)
 - [LoRAのキャプション、適当じゃダメ？｜実際に手を抜いて検証してみた](https://note.com/sd1111sdxl_lab/n/ne36233ecd800)
+
+## ライセンス
+
+- **このリポジトリ**（スクリプト・手順書・資料・テンプレート・作例）：[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)（表示 - 非営利）。非営利の目的なら、コピー・再配布・改変ができます。作者名（amatsumugishion）とライセンスへのリンクを示し、改変したらそのことを書いてください。詳しくは [LICENSE](LICENSE)。
+- **作った LoRA と画像**：Anima のモデルから作られるので、このリポジトリのライセンスではなく **Anima のライセンス**（[CircleStone Labs Non-Commercial License](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md)）に従います。使う・配る前に本文を確かめてください。2026-12-13 に読んだ v1.2 では、おおよそ次のとおりでした（法律の助言ではありません）。
+  - 生成した画像は商用にも使える（2(e)）
+  - LoRA などの派生物は非商用が基本。ただし個人は、自分で作った LoRA の重みを売れる（2(c)）
+  - LoRA を配るときは、ライセンスの写しと決まった表示（Attribution Notice）を付け、改変したことを書く（3条）
+- Anima のモデル・sd-scripts・Forge Neo は、それぞれのライセンスに従います（このリポジトリには含みません）。
