@@ -1,0 +1,44 @@
+# 学習（sd-scripts v0.13.1 以降）
+
+## 入れ方の落とし穴
+
+- `requirements.txt` の最後の `-e .` は「pip を実行したフォルダ」を指す。sd-scripts のフォルダに移らずに `pip install -r <フルパス>/requirements.txt` すると、今いるフォルダを入れようとして全部が失敗する（`does not appear to be a Python project`）。
+  - 対処：`-e .` の行を外したファイルで入れてから、`pip install -e <sd-scripts のフルパス>` で本体を入れる。
+- RTX 50 シリーズは PyTorch 2.8.0 ＋ CUDA 12.8 以降（sd-scripts の README）。2026-12-12 は Python 3.10.6・torch 2.8.0+cu128 で動いた（合計 7.7GB）。
+- `accelerate config` は要らない。単一 GPU なら `python anima_train_network.py` を直接起動して動いた。
+- 導入は大きな書き込みなので、ユーザーの許可を取ってから。
+
+## 既定の設定（start_train.py）
+
+| 項目 | 値 | メモ |
+|---|---|---|
+| network_dim / alpha | 4 / 1 | 学習率 1e-4 は alpha 1 が前提。alpha を上げるなら学習率を下げる |
+| 学習率・optimizer・scheduler | 1e-4・AdamW・constant | |
+| timestep_sampling・discrete_flow_shift | sigmoid・1.0 | |
+| repeats × epoch | 10 × 10 | 38枚で 3800 ステップ。毎 epoch 保存して比べる |
+| 解像度 | 1024、バケット 256〜2048、batch 1 | batch を上げても速くならない（公式） |
+| Qwen3 の学習 | する（重み 1428 個のうち 588 個が Qwen3） | `--te-off` で画像側だけ（公式の例はこちら） |
+| Windows | `--max_data_loader_n_workers 2 --persistent_data_loader_workers` | 付けないと少ない枚数で数倍遅くなることがある（公式） |
+
+## 見守り（--run_control）
+
+- 状態は `train/out/<name>_run/`（status.json・events.jsonl・loss.jsonl）。
+- `<python> <sd-scripts>/tools/run_control_cli.py <run> status`。`sample`・`save`・`stop` もあるが、止めるのはユーザーが決める。
+- Windows では status.json を開きっぱなしにしない。
+- Anima はテキストエンコーダーを外して学習するので、学習中に新しいプロンプトのサンプルは基本描けない。後で見たいものは `sample_prompts.txt` に最初から入れておく（`--s 0` で予備にできる）。
+- loss は参考程度。サンプル画像を見て判断する。
+
+## 過学習と学習不足
+
+| | 学習不足 | 過学習 |
+|---|---|---|
+| 見た目 | キャラが似ない | プロンプトを変えても同じ絵、学習画像のポーズ・背景しか出ない、色のにじみ |
+| 強さを変えると | 上げると良くなる | 下げると良くなる |
+| 目安 | — | トリガーなしの `1girl` でキャラが出る（漏れ） |
+
+## sunohara_saku v1 で見えた変化（参考）
+
+- e01〜02：髪全体がピンクや水色に広がる。
+- e06〜07：髪がボブに寄る。
+- e08〜10：黒髪ロング＋毛先が水色→ピンクに戻り、お面も出る。e10 が最良だった。
+- どの epoch でも、トリガーなしで毛先の色が漏れた。

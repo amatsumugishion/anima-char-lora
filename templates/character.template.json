@@ -1,0 +1,27 @@
+{
+ "_説明": "projects/<トリガー>/character.json に写して埋める。_ で始まる項目は説明なので消してよい。書き方は .claude/skills/anima-char-lora/references/character_intake.md。例は examples/sunohara_saku/character.json。",
+ "trigger": "my_char",
+ "quality": "masterpiece, best quality, score_7, safe",
+ "negative": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration",
+ "features": [
+  {"name": "髪", "tags": "<髪の色>, <長さ>"},
+  {"name": "毛先・メッシュ", "tags": "<gradient hair など>", "sentence": "<色の順番を英文1文で>", "dists": ["upper", "full"], "_説明": "顔アップで写らない物は dists を付ける"},
+  {"name": "目の色", "tags": "<目の色>", "hide": ["back"]},
+  {"name": "瞳孔・目の中", "tags": "<瞳孔の形のタグ>", "sentence": "<英文1文>", "hide": ["back", "nopupil"], "_説明": "後ろ姿と、真横・目を描き替える表情では書かない"},
+  {"name": "小物", "tags": "<頭の小物など>", "sentence": "<付ける位置を英文1文で>"}
+ ],
+ "outfits": {
+  "main": {
+   "name": "<服の種類の言葉。例 yukata・dress・hoodie>",
+   "_説明": "いつもの服。学習画像の7割。キャプションでは <トリガー> (<name>) の名前タグだけになる",
+   "tags": {"face": "<襟元まで>", "upper": "<胸元まで>", "full": "<足元まで>"},
+   "sentence": "<服の英文1文>",
+   "sentence_face": "<顔アップ用の短い英文（任意）>"
+  },
+  "alt1": {"name": "<ほかの服1>", "tags": {"face": "", "upper": "", "full": ""}, "sentence": ""},
+  "alt2": {"name": "<ほかの服2>", "tags": {"upper": "", "full": ""}, "sentence": ""},
+  "alt3": {"name": "<ほかの服3>", "tags": {"upper": "", "full": ""}, "sentence": ""}
+ },
+ "unseen_outfit": "white hoodie, hood down",
+ "_任意": "feature_prompt（評価で足す特徴タグ）・test_scenes・test_styles（評価の場面と画風）は build_eval.py を参照"
+}

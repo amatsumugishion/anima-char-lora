@@ -1,0 +1,12 @@
+{
+ "_説明": "この PC の場所。config.json にコピーして書き換える（config.json は git に入れない）。パスは / 区切りでよい。sd_scripts_python を空にすると <sd_scripts_dir>/venv/Scripts/python.exe を使う。forge_checkpoint を空にすると Forge Neo で選んでいるモデルのまま生成する。",
+ "forge_url": "http://localhost:7861",
+ "forge_checkpoint": "",
+ "forge_lora_dir": "<Forge Neo のフォルダ>/Model/Lora",
+ "sd_scripts_dir": "<sd-scripts のフォルダ>",
+ "sd_scripts_python": "",
+ "anima_model": "<モデルのフォルダ>/anima-base-v1.0.safetensors",
+ "qwen3": "<モデルのフォルダ>/qwen_3_06b_base.safetensors",
+ "vae": "<モデルのフォルダ>/qwen_image_vae.safetensors",
+ "gen": {"steps": 30, "cfg_scale": 4, "sampler_name": "ER SDE", "scheduler": "beta"}
+}

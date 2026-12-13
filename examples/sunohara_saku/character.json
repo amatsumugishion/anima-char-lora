@@ -1,0 +1,94 @@
+{
+ "trigger": "sunohara_saku",
+ "quality": "masterpiece, best quality, score_7, safe",
+ "negative": "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration",
+ "features": [
+  {
+   "name": "髪",
+   "tags": "black hair, long hair"
+  },
+  {
+   "name": "毛先",
+   "tags": "gradient hair, colored tips, multicolored hair",
+   "sentence": "Her long black hair fades from light blue to pink at the very ends.",
+   "dists": [
+    "upper",
+    "full"
+   ]
+  },
+  {
+   "name": "目の色",
+   "tags": "purple eyes",
+   "hide": [
+    "back"
+   ]
+  },
+  {
+   "name": "瞳孔",
+   "tags": "flower-shaped pupils, symbol-shaped pupils",
+   "sentence": "Her purple eyes have white cherry blossom shaped pupils.",
+   "hide": [
+    "back",
+    "nopupil"
+   ]
+  },
+  {
+   "name": "お面",
+   "tags": "fox mask, mask on head",
+   "sentence": "A white fox mask is worn on the side of her head."
+  }
+ ],
+ "outfits": {
+  "main": {
+   "name": "yukata",
+   "tags": {
+    "face": "yukata, black yukata",
+    "upper": "yukata, black yukata, floral print, cherry blossom print, purple obi, light blue obijime",
+    "full": "yukata, black yukata, floral print, cherry blossom print, purple obi, light blue obijime, geta"
+   },
+   "sentence": "She wears a black yukata with white and pale pink cherry blossom petals toward the hem, a purple obi and a thin light blue cord.",
+   "sentence_face": "She wears a black yukata."
+  },
+  "alt1": {
+   "name": "school uniform",
+   "tags": {
+    "face": "school uniform, black blazer, light blue bowtie, white shirt",
+    "upper": "school uniform, black blazer, light blue bowtie, white shirt",
+    "full": "school uniform, black blazer, light blue bowtie, white shirt, black pleated skirt, black socks, loafers"
+   },
+   "sentence": "She wears a black blazer school uniform with a light blue bow tie.",
+   "sentence_face": "She wears a black blazer school uniform with a light blue bow tie.",
+   "caption": {
+    "face": "school uniform, black jacket, blazer, blue bowtie, white shirt, collared shirt",
+    "upper": "school uniform, black jacket, blazer, blue bowtie, white shirt, collared shirt",
+    "full": "school uniform, black jacket, blazer, blue bowtie, white shirt, collared shirt, black skirt, pleated skirt, black socks, kneehighs, loafers"
+   }
+  },
+  "alt2": {
+   "name": "spring casual",
+   "tags": {
+    "upper": "white blouse, peter pan collar, lavender cardigan, cropped cardigan, cherry blossom brooch, light blue skirt",
+    "full": "white blouse, peter pan collar, lavender cardigan, cropped cardigan, cherry blossom brooch, light blue skirt, flared skirt, white socks, brown shoes, mary janes"
+   },
+   "sentence": "She wears a white blouse with a round collar, a short lavender cardigan with a small cherry blossom brooch, and a light blue flared skirt.",
+   "caption": {
+    "upper": "white shirt, frilled collar, purple cardigan, cropped cardigan, cherry blossom brooch, blue skirt",
+    "full": "white shirt, frilled collar, purple cardigan, cropped cardigan, cherry blossom brooch, blue skirt, flared skirt, white socks, mary janes, brown footwear"
+   }
+  },
+  "alt3": {
+   "name": "street",
+   "tags": {
+    "upper": "purple varsity jacket, letterman jacket, open jacket, white sleeves, white t-shirt",
+    "full": "purple varsity jacket, letterman jacket, open jacket, white sleeves, white t-shirt, black pants, wide-leg pants, white sneakers, pink shoelaces"
+   },
+   "sentence": "She wears an open dark purple varsity jacket with white sleeves over a white t-shirt, and black wide-leg pants.",
+   "caption": {
+    "upper": "letterman jacket, open jacket, purple jacket, white sleeves, white shirt, t-shirt",
+    "full": "letterman jacket, open jacket, purple jacket, white sleeves, white shirt, t-shirt, black pants, wide-leg pants, white footwear, sneakers, pink shoelaces"
+   }
+  }
+ },
+ "unseen_outfit": "white hoodie, hood down",
+ "feature_prompt": "black hair, long hair, gradient hair, light blue hair, pink hair, purple eyes, flower-shaped pupils, fox mask, mask on head"
+}

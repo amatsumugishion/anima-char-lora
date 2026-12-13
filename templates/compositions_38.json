@@ -1,0 +1,309 @@
+{
+ "_説明": "38構図の表。dist=face/upper/full、outfit=character.json の outfits のキー（main がいつもの服）、flag=nopupil（瞳孔の形を書かない）/back（目を書かない後ろ姿）。元は 作者の note『キャラLoRA学習画像35枚分のプロンプト公開』の35構図＋後ろ姿3枚。 intent は構図の狙い（詳しくは .claude/skills/anima-char-lora/references/dataset_design.md）。",
+ "rows": [
+  {
+   "id": "顔01",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking at viewer, smile, open mouth, wink, dark room, simple background",
+   "flag": "",
+   "intent": "表情を散らす：ウインク＋口開け。暗い背景"
+  },
+  {
+   "id": "顔02",
+   "dist": "face",
+   "outfit": "alt1",
+   "comp": "portrait, face close up, looking at viewer, open mouth, indoors",
+   "flag": "",
+   "intent": "ほかの服（襟元だけ写る）。口開け"
+  },
+  {
+   "id": "顔03",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking away, @_@, ringed eyes, blush, closed mouth, from above, indoors",
+   "flag": "nopupil",
+   "intent": "目の中を描き替える表情（ぐるぐる目）。瞳孔の形とぶつかるので書かない。上から"
+  },
+  {
+   "id": "顔04",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking away, shocked, surprised, open mouth, from above, outdoors",
+   "flag": "",
+   "intent": "驚き顔。上から・屋外"
+  },
+  {
+   "id": "顔05",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking away, :o, outdoors",
+   "flag": "",
+   "intent": "視線をそらす :o"
+  },
+  {
+   "id": "顔06",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking at viewer, smile, closed mouth, from side, outdoors",
+   "flag": "nopupil",
+   "intent": "横顔の笑顔。真横なので瞳孔の形は書かない"
+  },
+  {
+   "id": "顔07",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking up, smile, closed mouth, white background",
+   "flag": "",
+   "intent": "見上げる笑顔"
+  },
+  {
+   "id": "顔08",
+   "dist": "face",
+   "outfit": "main",
+   "comp": "portrait, face close up, looking at viewer, smile, open mouth, white background",
+   "flag": "",
+   "intent": "顔の基準の1枚：正面・笑顔・白背景"
+  },
+  {
+   "id": "上01",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, angry, closed mouth, pout, from side, white background",
+   "flag": "nopupil",
+   "intent": "感情：むくれ顔。真横"
+  },
+  {
+   "id": "上02",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, looking away, blush, closed mouth, from above, outdoors",
+   "flag": "",
+   "intent": "照れ。上から"
+  },
+  {
+   "id": "上03",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, hand in own hair, from side, indoors",
+   "flag": "nopupil",
+   "intent": "手の動作：髪に手。真横"
+  },
+  {
+   "id": "上04",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, waving, smile, from above, indoors",
+   "flag": "",
+   "intent": "手を振る。上から"
+  },
+  {
+   "id": "上05",
+   "dist": "upper",
+   "outfit": "alt3",
+   "comp": "upper body, crossed arms, confused, indoors, dark room",
+   "flag": "",
+   "intent": "腕組み・困惑（ほかの服）。暗い部屋"
+  },
+  {
+   "id": "上06",
+   "dist": "upper",
+   "outfit": "alt2",
+   "comp": "upper body, v, smile, open mouth, outdoors, park",
+   "flag": "",
+   "intent": "ピース（ほかの服）"
+  },
+  {
+   "id": "上07",
+   "dist": "upper",
+   "outfit": "alt2",
+   "comp": "upper body, smug, thumbs up, outdoors, park",
+   "flag": "",
+   "intent": "ドヤ顔のサムズアップ（ほかの服）"
+  },
+  {
+   "id": "上08",
+   "dist": "upper",
+   "outfit": "alt1",
+   "comp": "upper body, holding phone, looking down, shaded face, open mouth, indoors",
+   "flag": "",
+   "intent": "スマホを見下ろす（ほかの服）。影のかかった顔"
+  },
+  {
+   "id": "上09",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, looking back, from behind, indoors",
+   "flag": "",
+   "intent": "上半身の振り返り"
+  },
+  {
+   "id": "上10",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, arms up, open mouth, outdoors",
+   "flag": "",
+   "intent": "両腕を上げる"
+  },
+  {
+   "id": "上11",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, looking at viewer, expressionless, from front, white background",
+   "flag": "",
+   "intent": "上半身の基準の1枚：正面・無表情・白背景"
+  },
+  {
+   "id": "上12",
+   "dist": "upper",
+   "outfit": "main",
+   "comp": "upper body, from behind, facing away, outdoors, night",
+   "flag": "back",
+   "intent": "後ろ姿（35構図に追加）。目を書かず、後ろ姿でも特徴が出るようにする"
+  },
+  {
+   "id": "全01",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, standing, arms at sides, closed mouth, from front, white background",
+   "flag": "",
+   "intent": "三面図の正面：気をつけ・白背景"
+  },
+  {
+   "id": "全02",
+   "dist": "full",
+   "outfit": "alt2",
+   "comp": "full body, walking, smile, from side, park",
+   "flag": "nopupil",
+   "intent": "横向きに歩く（ほかの服）。真横なので瞳孔は書かない"
+  },
+  {
+   "id": "全03",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, standing, arms at sides, from behind, white background",
+   "flag": "back",
+   "intent": "三面図の後ろ：気をつけ・白背景。目は書かない"
+  },
+  {
+   "id": "全04",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, standing, arms at sides, from side, white background",
+   "flag": "nopupil",
+   "intent": "三面図の横：気をつけ・白背景"
+  },
+  {
+   "id": "全05",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, looking back, looking over shoulder, from behind, outdoors, park",
+   "flag": "",
+   "intent": "全身の振り返り（顔は見えるので目は書く）"
+  },
+  {
+   "id": "全06",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, sitting, wariza, indoors",
+   "flag": "",
+   "intent": "体の曲げ方：女の子座り"
+  },
+  {
+   "id": "全07",
+   "dist": "full",
+   "outfit": "alt1",
+   "comp": "full body, smile, open mouth, sitting, on chair, black chair, indoors",
+   "flag": "",
+   "intent": "椅子に座る（ほかの服）"
+  },
+  {
+   "id": "全08",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, smile, open mouth, contrapposto, standing, from above, on grass",
+   "flag": "",
+   "intent": "上からのコントラポスト。草の上"
+  },
+  {
+   "id": "全09",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, :o, squatting, hands on own knees, looking down, from side, on grass, night",
+   "flag": "nopupil",
+   "intent": "しゃがむ。横から・夜"
+  },
+  {
+   "id": "全10",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, shy, seiza, indoors",
+   "flag": "",
+   "intent": "正座・照れ"
+  },
+  {
+   "id": "全11",
+   "dist": "full",
+   "outfit": "alt1",
+   "comp": "full body, arms behind back, standing, classroom",
+   "flag": "",
+   "intent": "手を後ろに組む（ほかの服）。教室"
+  },
+  {
+   "id": "全12",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, standing, holding hand fan, uchiwa, smile, looking at viewer, outdoors, night",
+   "flag": "",
+   "intent": "小物を持つ：うちわ。夜"
+  },
+  {
+   "id": "全13",
+   "dist": "full",
+   "outfit": "alt2",
+   "comp": "full body, standing, arms up, spread arms, hair blowing in the wind, from front, outdoors",
+   "flag": "",
+   "intent": "両腕を広げる・風（ほかの服）"
+  },
+  {
+   "id": "全14",
+   "dist": "full",
+   "outfit": "alt3",
+   "comp": "full body, sitting, indian style, leaning back, sleepy, open mouth, indoors",
+   "flag": "",
+   "intent": "あぐら・眠そう（ほかの服）"
+  },
+  {
+   "id": "全15",
+   "dist": "full",
+   "outfit": "alt3",
+   "comp": "full body, standing on one leg, shocked, surprised, open mouth, arms up, indoors",
+   "flag": "",
+   "intent": "片足立ち・驚き（ほかの服）"
+  },
+  {
+   "id": "全16",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, standing, arms at sides, smile, white background",
+   "flag": "",
+   "intent": "いつもの服の正面立ちの笑顔・白背景（もう1枚の基準）"
+  },
+  {
+   "id": "全17",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, from behind, standing, facing away, white background",
+   "flag": "back",
+   "intent": "真後ろ・白背景（追加）。目は書かない"
+  },
+  {
+   "id": "全18",
+   "dist": "full",
+   "outfit": "main",
+   "comp": "full body, from behind, walking, facing away, outdoors, night, paper lantern",
+   "flag": "back",
+   "intent": "夜に後ろ姿で歩く（追加）。目は書かない"
+  }
+ ]
+}

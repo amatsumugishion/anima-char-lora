@@ -1,0 +1,16 @@
+# PC ごとの場所
+config.json
+
+# キャラごとの作業（画像・学習結果）
+projects/*
+
+# モデル・画像・生成物
+*.safetensors
+*.ckpt
+*.png
+*.jpg
+*.webp
+
+__pycache__/
+*.pyc
+!projects/README.txt
