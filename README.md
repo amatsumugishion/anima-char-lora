@@ -91,10 +91,11 @@ python scripts/make_dataset.py projects/my_char                           # data
 python scripts/make_train_config.py projects/my_char
 python scripts/forge_ctl.py stop                                          # 学習の前に Forge Neo を閉じる（--api-server-stop 付きで起動したとき）
 python scripts/start_train.py projects/my_char --name my_char_v1 --dry-run   # コマンドを見るだけ
-python scripts/start_train.py projects/my_char --name my_char_v1             # 学習を裏で始める（ログは train/out/my_char_v1.log）
+python scripts/start_train.py projects/my_char --name my_char_v1 --wait      # 学習を始めて終わるまで待つ（ログは train/out/my_char_v1.log）
 python scripts/forge_ctl.py start                                         # 学習の後に起動し直す（config.json の forge_start）
 python scripts/convert_for_forge.py projects/my_char --name my_char_v1 --epochs 5,8,10
 python scripts/build_eval.py projects/my_char --name my_char_v1 --epochs 5,8,10
+python scripts/gen_jobs.py projects/my_char/eval/epochs/jobs.json projects/my_char/eval/epochs/gen
 python scripts/eval_sheet.py projects/my_char/eval/epochs
 ```
 

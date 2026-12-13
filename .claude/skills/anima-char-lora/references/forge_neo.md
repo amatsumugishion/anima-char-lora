@@ -10,7 +10,7 @@
 ## LoRA を使う
 
 - Qwen3（テキストエンコーダー）も学習した LoRA は、そのままでは読めない。`scripts/convert_for_forge.py` で ComfyUI 形式に変換する（中身は sd-scripts の `networks/convert_anima_lora_to_comfy.py`）。
-- 置き場所は `config.json` の `forge_lora_dir`（普通の Forge Neo は `models/Lora`、かんたん導入版 EasyForgeNeo は `Model/Lora`。サブフォルダでもよい。`/sdapi/v1/loras` の `path` で本当の場所が分かる）。置いたら `POST /sdapi/v1/refresh-loras` → `GET /sdapi/v1/loras` で一覧に出たか確かめる。
+- 置き場所は `config.json` の `forge_lora_dir`（普通の Forge Neo は `models/Lora`、かんたん導入版 EasyForgeNeo は `Model/Lora`。サブフォルダでもよい。`/sdapi/v1/loras` の `path` で本当の場所が分かる。EasyForgeNeo では `path` が `sd-webui-forge-neo/models/Lora/…` と出るが、`Model/Lora` とリンクでつながった同じフォルダなので、どちらを書いてもよい）。置いたら `POST /sdapi/v1/refresh-loras` → `GET /sdapi/v1/loras` で一覧に出たか確かめる。
 - プロンプトに `<lora:<ファイル名>:1>`。効いたかは、生成の記録（log.jsonl の infotext）に `Lora hashes` があるかで確かめる。
 
 ## `--api` が要る（普通に起動しただけでは使えない）

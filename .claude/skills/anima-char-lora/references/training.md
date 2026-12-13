@@ -24,7 +24,10 @@
 
 - 状態は `train/out/<name>_run/`（status.json・events.jsonl・loss.jsonl）。
 - `<python> <sd-scripts>/tools/run_control_cli.py <run> status`。`sample`・`save`・`stop` もあるが、止めるのはユーザーが決める。
+- 起動から数分（モデルを読んでいる間）は status.json がまだ無く、`status` は「status.json is not found … --run_control?」と出る。`--run_control` は付いているので、学習が始まるまで待てばよい。
 - Windows では status.json を開きっぱなしにしない。
+- ログ（`train/out/<name>.log`）は進み具合を `\r` で上書きするので、`tail` だけでは何も出ないように見える。`tr '\r' '\n' < <log> | tail` で読む。
+- 終わりを待つのは `start_train.py --wait`（裏の処理で動かすと、学習が終わったときに完了の通知が来る）か `wait_train.py`。終わると、保存できた LoRA・loss の NaN・ログの最後が出る。
 - 学習中に描けるサンプルは、基本的に `sample_prompts.txt` のプロンプトだけ。プロンプトは学習の最初にまとめてエンコードされ、テキストエンコーダーの出力をキャッシュする設定（`--te-off`）ではテキストエンコーダーが手元に残らないため（sd-scripts の docs/agent_guide.md）。Qwen3 も学習する既定の設定で新しいプロンプトが描けるかは確かめていない。後で見たいものは最初から入れておく（`--s 0` で予備にできる。学習中にファイルを書き換えない）。新しいプロンプトは `tools/run_control_sample_prompt.py` でも描ける（同じ説明書）。
 - loss は参考程度。サンプル画像を見て判断する。
 

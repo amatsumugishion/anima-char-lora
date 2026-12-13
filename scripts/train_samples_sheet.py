@@ -14,7 +14,7 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import Project, font  # noqa: E402
+from common import Project, font, out_dir_for  # noqa: E402
 
 LAB = ["0 トリガーだけ", "1 ＋いつもの服", "2 ＋ほかの服", "3 ＋学習にない服", "4 トリガーなし"]
 ap = argparse.ArgumentParser()
@@ -66,5 +66,5 @@ else:
         for im in r:
             g.paste(im, (x, k * a.height))
             x += im.width
-g.save(a.out)
+g.save(out_dir_for(a.out))
 print(a.out, g.size)

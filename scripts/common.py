@@ -18,12 +18,71 @@ def save_json(obj, path):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
+def out_dir_for(path):
+    """出力ファイルの置き場所のフォルダを作る（無いと保存で止まるため）。"""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    return path
+
+
 def load_config():
-    """リポジトリ直下の config.json（PC ごとの場所）を読む。"""
+    """リポジトリ直下の config.json（PC ごとの場所）を読む。config.example.json にあって無い項目は知らせる。"""
     path = os.path.join(ROOT, "config.json")
     if not os.path.exists(path):
         sys.exit("config.json がありません。config.example.json をコピーして、この PC の場所に書き換えてください。")
-    return load_json(path)
+    cfg = load_json(path)
+    ex = os.path.join(ROOT, "config.example.json")
+    if os.path.exists(ex):
+        missing = [k for k in load_json(ex) if not k.startswith("_") and k not in cfg]
+        if missing:
+            print(f"（注意）config.json に無い項目：{', '.join(missing)}。config.example.json を見て足す（古い config.json のまま？）",
+                  file=sys.stderr)
+    return cfg
+
+
+def wait_pid(pid):
+    """プロセスが終わるまで待つ。"""
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+        if not h:
+            return  # もう終わっている
+        k.WaitForSingleObject(h, 0xFFFFFFFF)
+        k.CloseHandle(h)
+    else:
+        import time
+        while True:
+            try:
+                os.kill(pid, 0)
+            except OSError:
+                return
+            time.sleep(10)
+
+
+def train_summary(out_dir, name):
+    """学習が終わった後の要約：保存できた LoRA・loss の NaN・ログの最後。"""
+    import glob
+    saved = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out_dir, glob.escape(name) + "*.safetensors")))
+    print(f"保存できた LoRA：{len(saved)} 個", *saved, sep="\n  ")
+    # sd-scripts の run_control は、loss が NaN・inf になると events.jsonl に anomaly（non_finite_loss）を1回書く
+    events = os.path.join(out_dir, name + "_run", "events.jsonl")
+    if os.path.exists(events):
+        bad = None
+        with open(events, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    rec = json.loads(line)
+                except ValueError:
+                    continue
+                if rec.get("kind") == "non_finite_loss":
+                    bad = rec
+                    break
+        print("loss の NaN：" + (f"あり（step {bad.get('step')} から。その前の epoch の LoRA を使う）" if bad else "なし"))
+    log = os.path.join(out_dir, name + ".log")
+    if os.path.exists(log):
+        with open(log, encoding="utf-8", errors="replace") as f:
+            lines = [s for s in f.read().replace("\r", "\n").split("\n") if s.strip() and not s.startswith("Sampling")]
+        print("ログの最後：", *lines[-8:], sep="\n  ")
 
 
 class Project:

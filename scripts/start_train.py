@@ -3,6 +3,10 @@
 使い方：
   python scripts/start_train.py <プロジェクト> --name <トリガー>_v1 --dry-run   コマンドを表示するだけ
   python scripts/start_train.py <プロジェクト> --name <トリガー>_v1             起動する（ログは train/out/<name>.log）
+  python scripts/start_train.py <プロジェクト> --name <トリガー>_v1 --wait      起動して、終わるまで待つ
+      Claude Code は --wait 付きを裏の処理（run_in_background）で動かす。学習が終わるとコマンドも終わり、完了の通知が来る。
+      学習そのものは切り離して動くので、待つ側が途中で止まっても学習は続く。待ち直すのは scripts/wait_train.py。
+      終わったら、保存できた LoRA・loss の NaN・ログの最後を表示する。
 
 既定の条件（作者の前の LoRA と同じ。Anima LoRA Factory v2.3 の設定を safetensors のメタデータで確かめたもの）：
   dim 4・alpha 1・lr 1e-4・AdamW・constant・sigmoid・discrete_flow_shift 1.0・bf16・10 epoch・毎 epoch 保存
@@ -16,7 +20,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import Project, load_config  # noqa: E402
+from common import Project, load_config, train_summary  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("project")
@@ -27,6 +31,7 @@ ap.add_argument("--alpha", type=float, default=1)
 ap.add_argument("--lr", default="1e-4")
 ap.add_argument("--te-off", action="store_true", help="テキストエンコーダーを学習しない（画像側だけ）")
 ap.add_argument("--dry-run", action="store_true")
+ap.add_argument("--wait", action="store_true", help="学習が終わるまで待ち、終わったら要約を出す")
 a = ap.parse_args()
 
 cfg = load_config()
@@ -77,6 +82,13 @@ flags = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP) if o
 with open(log, "w", encoding="utf-8") as f:
     p = subprocess.Popen(args, cwd=SD, stdout=f, stderr=subprocess.STDOUT, env=env, creationflags=flags,
                          start_new_session=os.name != "nt")
+with open(os.path.join(OUT, a.name + ".pid"), "w") as f:
+    f.write(str(p.pid))
 print("pid", p.pid)
 print("log", log)
-print("run", run_dir)
+print("run", run_dir, "（status.json はモデルを読み終えて学習が始まってからできる。最初の数分は無い）", flush=True)
+if a.wait:
+    code = p.wait()
+    print(f"学習のプロセスが終わった（終了コード {code}）")
+    train_summary(OUT, a.name)
+    sys.exit(code)

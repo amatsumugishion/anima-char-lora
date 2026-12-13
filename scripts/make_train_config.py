@@ -76,5 +76,5 @@ if alt3:
 lines.append(f"{H}, {T}, {P.outfit_name_tag()}, portrait, close-up, looking at viewer, smile, white background" + tail + S(1024, 1024, 7777, 0))
 with open(os.path.join(OUT, "sample_prompts.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write("\n".join(lines) + "\n")
-print(f"{n} 枚 × repeats {a.repeats} = 1 epoch {n * a.repeats} ステップ。10 epoch で {n * a.repeats * 10}")
+print(f"{n} 枚 × repeats {a.repeats} = 1 epoch {n * a.repeats} ステップ（epoch 数は start_train.py の --epochs で決める。既定の10なら {n * a.repeats * 10}、2なら {n * a.repeats * 2} ステップ）")
 print("書いた：", os.path.join(OUT, "dataset.toml"), os.path.join(OUT, "sample_prompts.txt"))
