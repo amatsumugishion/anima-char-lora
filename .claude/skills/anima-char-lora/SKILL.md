@@ -36,7 +36,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
 2. **Forge Neo が `--api` 付きで動いているか**：`curl -s <forge_url>/sdapi/v1/options`。答えなければ「起動していない」か「`--api` なしで起動した」のどちらか（普通に起動しただけでは API が無い）。足し方は [references/forge_neo.md](references/forge_neo.md)。
    - 選ばれているモデルは `/sdapi/v1/options` の `sd_model_checkpoint`。Anima でなければ `config.json` の `forge_checkpoint` に `/sdapi/v1/sd-models` の `title` を書く。7860 は A1111 のことがあるので、ポートでなく中身で見る。
    - `nvidia-smi` で VRAM を見る。ほかの WebUI（A1111 など）が VRAM を使っていたら、閉じてもらうよう頼む（こちらでは閉じない）。閉じてもらった後、Forge Neo が一緒に閉じていないか確かめ直す。
-   - 完全自動モードでは `forge_start`（起動の1行）も書き、`python scripts/forge_ctl.py stop` → `start` を一度通して確かめる。
+   - 下の3で完全自動を選んだら、`forge_start`（起動の1行）も書き、`python scripts/forge_ctl.py stop` → `start` を一度通して確かめる（full_auto.md の3章）。
 3. **最初に聞くのは2つだけ**。
    - **進め方**：「確認しながら」か「**完全自動**」（キャラだけ決めて、あとは Claude Code が決める。寝ている間に動かせる）か。
    - **トリガー**：自分で決めるか、Claude Code に決めてもらうか。決めてもらうなら、キャラの名前から小文字・アンダースコア区切りの1語（例 `sunohara_saku`）を作り、既存のタグ・作品名と重ならないものにして伝える。
@@ -96,9 +96,9 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
 
 1. `python scripts/make_train_config.py projects/<T>`（dataset.toml・sample_prompts.txt）。
 2. `python scripts/start_train.py projects/<T> --name <T>_v1 --dry-run` でコマンドを見せる。
-3. **Forge Neo を閉じて VRAM を空ける。** 確認しながらのときは、閉じてよいか聞いてから `python scripts/forge_ctl.py stop`（ユーザーが `--api-server-stop` なしで開いたものは、閉じてもらうか、許可をもらって `stop --force`）。止まったら `forge_ctl.py status` で VRAM が空いたのを見てから起動する。
+3. **Forge Neo を閉じて VRAM を空ける。** 確認しながらのときは、閉じてよいか聞いてから `python scripts/forge_ctl.py stop`（ユーザーが `--api-server-stop` なしで開いたものは、閉じてもらうか、許可をもらって `stop --force`）。止まったら `forge_ctl.py status` で VRAM が空いたのを見てから、`python scripts/start_train.py projects/<T> --name <T>_v1`（`--dry-run` なし）で起動する。裏で動き、ログは `train/out/<name>.log`。名前は毎回新しくする（同じ名前の出力があると止まる）。
 4. 目安：38枚×repeats 10×10 epoch（3800 ステップ）。作者の PC（VRAM 16GB・RTX 50 シリーズ）では約1.9秒/ステップ・ピーク VRAM 7GB で、サンプル込み約2時間15分（PC で変わる）。
-   - **手順を試すだけの短い学習**：`make_train_config.py --repeats 1` と `start_train.py --epochs 2`（38枚なら76ステップ、1.9秒なら約3分＋サンプル）。キャラはまだほとんど出ないので、似ていなくても手順の確かめと割り切る。
+   - **手順を試すだけの短い学習**：`make_train_config.py --repeats 1` と `start_train.py --epochs 2`（38枚なら76ステップ。準備とサンプル込みで10分ほど。別の PC の試しで約9分）。変換と評価は `--epochs 1,2` にする。キャラはまだほとんど出ないので、似ていなくても手順の確かめと割り切る。
 5. 見守り：`<sd_scripts_python> <sd_scripts_dir>/tools/run_control_cli.py projects/<T>/train/out/<name>_run status`。Claude Code は epoch ごとに `train_samples_sheet.py --epoch N` で5枚を見ておく（序盤は色が全体に広がる・中盤で髪型が揺れる、などは普通に起きる）。際どいサンプルが出ていたら見せない。
    - **途中経過を見たくない人**（既定）：伝えるのは「始めた（終わる見込みの時刻）」「終わった」と、困ったときだけ（エラーで止まった・loss が NaN・最後まで似ない）。
    - **途中経過を見たい人**：epoch ごとに変化を短く報告し、終わったら `train_samples_sheet.py --progress 0,1` で学習前から最後までの変化を1枚にする。
@@ -106,7 +106,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
 ## 5. 変換と epoch の選び方
 
 1. `python scripts/forge_ctl.py start` で Forge Neo を起動し直す（`forge_start` が無ければユーザーに起動してもらう。完全自動では始める前に `forge_start` を確かめてある）。
-2. `python scripts/convert_for_forge.py projects/<T> --name <T>_v1 --epochs 5,8,10`（Forge Neo の Lora フォルダへ書くので許可を取る。完全自動は始める前にもらった許可で）。
+2. `python scripts/convert_for_forge.py projects/<T> --name <T>_v1 --epochs 5,8,10`（Forge Neo の Lora フォルダへ書くので許可を取る。完全自動は始める前にもらった許可で）。先に `--dry-run` で、どのファイルをどの名前にするかを見られる。最後の epoch（番号なしのファイル）は自動で見分ける。短い学習なら `--epochs 1,2`。
 3. `python scripts/build_eval.py projects/<T> --name <T>_v1 --epochs 5,8,10` → `gen_jobs.py` → `eval_sheet.py`。
 4. 判定の見方は [references/evaluation.md](references/evaluation.md)。トリガーだけで小物まで出るか、いつもの服が服の名前タグで出るか、学習にない服に替えられるか、トリガーなしで漏れていないか。
 5. 伝え方は途中経過を見たいかで分ける。

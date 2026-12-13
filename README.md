@@ -80,7 +80,9 @@ ComfyUI だけの環境や、SDXL など別のモデルの LoRA は試してい�
 キャラごとの作業フォルダ `projects/<トリガー>/` に `character.json` を置いてから、順に実行します。各スクリプトの先頭に詳しい使い方があります。
 
 ```powershell
-python scripts/build_jobs.py projects/my_char --name gen --per 6        # 生成ジョブ（38構図×6枚）
+python scripts/build_jobs.py projects/my_char --name try1 --per 1 --step 1 --seed-base 3000   # 試し（各構図1枚）
+python scripts/gen_jobs.py projects/my_char/jobs/try1.json projects/my_char/try1             # → 全部見て、崩れた構図を直す
+python scripts/build_jobs.py projects/my_char --name gen --per 6        # 本番の生成ジョブ（38構図×6枚）
 python scripts/gen_jobs.py projects/my_char/jobs/gen.json projects/my_char/gen
 python scripts/selection_page.py projects/my_char                         # 選別ページ select.html で選ぶ → selection.json
 python scripts/grid.py projects/my_char/gen sheet.png --only 顔01         # （Claude Code が選ぶときの一覧）
@@ -88,7 +90,8 @@ python scripts/make_dataset.py projects/my_char --draft                   # 一�
 python scripts/make_dataset.py projects/my_char                           # dataset/ に画像とキャプション
 python scripts/make_train_config.py projects/my_char
 python scripts/forge_ctl.py stop                                          # 学習の前に Forge Neo を閉じる（--api-server-stop 付きで起動したとき）
-python scripts/start_train.py projects/my_char --name my_char_v1 --dry-run
+python scripts/start_train.py projects/my_char --name my_char_v1 --dry-run   # コマンドを見るだけ
+python scripts/start_train.py projects/my_char --name my_char_v1             # 学習を裏で始める（ログは train/out/my_char_v1.log）
 python scripts/forge_ctl.py start                                         # 学習の後に起動し直す（config.json の forge_start）
 python scripts/convert_for_forge.py projects/my_char --name my_char_v1 --epochs 5,8,10
 python scripts/build_eval.py projects/my_char --name my_char_v1 --epochs 5,8,10

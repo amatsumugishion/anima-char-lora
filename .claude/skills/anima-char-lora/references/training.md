@@ -25,7 +25,7 @@
 - 状態は `train/out/<name>_run/`（status.json・events.jsonl・loss.jsonl）。
 - `<python> <sd-scripts>/tools/run_control_cli.py <run> status`。`sample`・`save`・`stop` もあるが、止めるのはユーザーが決める。
 - Windows では status.json を開きっぱなしにしない。
-- Anima はテキストエンコーダーを外して学習するので、学習中に新しいプロンプトのサンプルは基本描けない。後で見たいものは `sample_prompts.txt` に最初から入れておく（`--s 0` で予備にできる）。
+- 学習中に描けるサンプルは、基本的に `sample_prompts.txt` のプロンプトだけ。プロンプトは学習の最初にまとめてエンコードされ、テキストエンコーダーの出力をキャッシュする設定（`--te-off`）ではテキストエンコーダーが手元に残らないため（sd-scripts の docs/agent_guide.md）。Qwen3 も学習する既定の設定で新しいプロンプトが描けるかは確かめていない。後で見たいものは最初から入れておく（`--s 0` で予備にできる。学習中にファイルを書き換えない）。新しいプロンプトは `tools/run_control_sample_prompt.py` でも描ける（同じ説明書）。
 - loss は参考程度。サンプル画像を見て判断する。
 
 ## 過学習と学習不足

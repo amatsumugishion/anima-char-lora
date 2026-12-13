@@ -4,13 +4,13 @@
 
 - API：`<forge_url>/sdapi/v1/txt2img`（A1111 互換。起動オプションに `--api` が要る。下の節）。
 - ER SDE / Beta / 30 steps / CFG 4（config.json の `gen` で変えられる）。サイズは顔・上半身 1024×1024、全身 832×1216。
-- 生成の前に `/sdapi/v1/options` の `sd_model_checkpoint` が Anima か確かめる。違うなら config.json の `forge_checkpoint` にモデル名を書くと、生成ごとに切り替える。
+- 生成の前に `/sdapi/v1/options` の `sd_model_checkpoint` が Anima か確かめる。違うなら config.json の `forge_checkpoint` に `/sdapi/v1/sd-models` の `title`（例 `unet\Anima_Official\anima-base-v1.0.safetensors [bd43b7cffe]`）を書くと、生成ごとに切り替える。
 - 同じ seed・同じ条件なら、同じ画像がバイト単位で再現する（2026-12-13 に確かめた）。
 
 ## LoRA を使う
 
 - Qwen3（テキストエンコーダー）も学習した LoRA は、そのままでは読めない。`scripts/convert_for_forge.py` で ComfyUI 形式に変換する（中身は sd-scripts の `networks/convert_anima_lora_to_comfy.py`）。
-- 置き場所は Forge Neo の `Model/Lora/` の下（サブフォルダでもよい）。置いたら `POST /sdapi/v1/refresh-loras` → `GET /sdapi/v1/loras` で一覧に出たか確かめる。
+- 置き場所は `config.json` の `forge_lora_dir`（普通の Forge Neo は `models/Lora`、かんたん導入版 EasyForgeNeo は `Model/Lora`。サブフォルダでもよい。`/sdapi/v1/loras` の `path` で本当の場所が分かる）。置いたら `POST /sdapi/v1/refresh-loras` → `GET /sdapi/v1/loras` で一覧に出たか確かめる。
 - プロンプトに `<lora:<ファイル名>:1>`。効いたかは、生成の記録（log.jsonl の infotext）に `Lora hashes` があるかで確かめる。
 
 ## `--api` が要る（普通に起動しただけでは使えない）
