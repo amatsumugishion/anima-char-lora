@@ -4,8 +4,8 @@
 
 - `requirements.txt` の最後の `-e .` は「pip を実行したフォルダ」を指す。sd-scripts のフォルダに移らずに `pip install -r <フルパス>/requirements.txt` すると、今いるフォルダを入れようとして全部が失敗する（`does not appear to be a Python project`）。
   - 対処：`-e .` の行を外したファイルで入れてから、`pip install -e <sd-scripts のフルパス>` で本体を入れる。
-- RTX 50 シリーズは PyTorch 2.8.0 ＋ CUDA 12.8 以降（sd-scripts の README）。2026-12-12 は Python 3.10.6・torch 2.8.0+cu128 で動いた（合計 7.7GB）。
-- `accelerate config` は要らない。単一 GPU なら `python anima_train_network.py` を直接起動して動いた。
+- RTX 50 シリーズは PyTorch 2.8.0 ＋ CUDA 12.8 以降（sd-scripts の README）。確かめた組み合わせは Python 3.10.6・torch 2.8.0+cu128（合計 7.7GB）。
+- `accelerate config` は要らない。単一 GPU なら `python anima_train_network.py` を直接起動すればよい。
 - 導入は大きな書き込みなので、ユーザーの許可を取ってから。
 
 ## 既定の設定（start_train.py）

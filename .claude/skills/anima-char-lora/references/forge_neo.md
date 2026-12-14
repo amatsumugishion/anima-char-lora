@@ -28,7 +28,7 @@
 
 `config.json` の `forge_start` に、cmd で実行する1行を書くと、`forge_ctl.py start` で起動（最小化）、`stop` で閉じられる。`status` で動いているか・モデル・API で閉じられるか・VRAM が分かる。
 
-- 配布の `ForgeNeo.bat` などをそのまま呼ぶと `'webui.bat' is not recognized` で止まることがある。**環境変数を設定して `webui.bat` をフルパスで呼ぶ**と動いた（`call webui.bat` と書くと、新しい窓では同じ症状で止まった）。
+- 起動の1行は、**環境変数を設定して `webui.bat` をフルパスで呼ぶ**形にする。配布の `ForgeNeo.bat` をそのまま呼んだり `call webui.bat` と書いたりすると、新しい窓では `'webui.bat' is not recognized` で止まることがある。
 - EasyForgeNeo（作者の PC で確かめた。`<forge>` は EasyForgeNeo のフォルダ。JSON に書くときは `\` を `\\`、`"` を `\"` にする）：
   ```
   chcp 65001 >NUL & set "COMMANDLINE_ARGS=--port 7861 --api --api-server-stop --uv" & set "PYTHON=<forge>\sd-webui-forge-neo\venv\Scripts\python.exe" & set "VENV_DIR=<forge>\sd-webui-forge-neo\venv" & set "PATH=<forge>\EasyTools\Uv\env;%PATH%" & cd /d <forge>\sd-webui-forge-neo & call <forge>\sd-webui-forge-neo\webui.bat

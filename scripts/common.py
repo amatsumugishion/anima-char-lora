@@ -34,7 +34,7 @@ def load_config():
     if os.path.exists(ex):
         missing = [k for k in load_json(ex) if not k.startswith("_") and k not in cfg]
         if missing:
-            print(f"（注意）config.json に無い項目：{', '.join(missing)}。config.example.json を見て足す（古い config.json のまま？）",
+            print(f"（注意）config.json に無い項目：{', '.join(missing)}。config.example.json を見て足す",
                   file=sys.stderr)
     return cfg
 

@@ -29,7 +29,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
 
 ## 0. 準備
 
-1. **`config.json`**（無ければ `config.example.json` をコピーして、ユーザーに確かめながら書く。あっても `config.example.json` の項目がそろっているか見る。古い config.json には後から足した `forge_start` などが無いことがある。スクリプトも足りない項目を「注意」で知らせる）。場所の探し方：
+1. **`config.json`**（無ければ `config.example.json` をコピーして、ユーザーに確かめながら書く。あれば `config.example.json` の項目がそろっているか見る。足りない項目はスクリプトも「注意」で知らせる）。場所の探し方：
    - Forge Neo が動いていれば API から読める：モデルは `/sdapi/v1/sd-models` の `filename`、Qwen3 と VAE は `/sdapi/v1/options` の `forge_additional_modules`、Lora フォルダは `/sdapi/v1/loras` の `path`（LoRA が1つもなければ Forge Neo のフォルダの `models/Lora`。かんたん導入版 EasyForgeNeo は `Model/Lora`）。
    - sd-scripts は `anima_train_network.py` のあるフォルダ。版は `git -C <sd-scripts> describe --tags` で `v0.13.1` 以降、かつ `library/run_control.py` があること。無ければ入れ方を [references/training.md](references/training.md) で確かめてユーザーに聞く。
    - モデルが無ければ、入手先は Hugging Face の [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima)（`split_files/` の下：`diffusion_models/anima-base-v1.0.safetensors`・`text_encoders/qwen_3_06b_base.safetensors`・`vae/qwen_image_vae.safetensors`）。非商用ライセンスなので、ダウンロードの前にユーザーに伝えて許可を取る。
@@ -104,7 +104,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
 2. `python scripts/start_train.py projects/<T> --name <T>_v1 --dry-run` でコマンドを見せる。
 3. **Forge Neo を閉じて VRAM を空ける。** 確認しながらのときは、閉じてよいか聞いてから `python scripts/forge_ctl.py stop`（ユーザーが `--api-server-stop` なしで開いたものは、閉じてもらうか、許可をもらって `stop --force`）。止まったら `forge_ctl.py status` で VRAM が空いたのを見てから、`python scripts/start_train.py projects/<T> --name <T>_v1 --wait` を**裏の処理（run_in_background）で**起動する。学習が終わるとこのコマンドも終わり、完了の通知が来る（`--wait` が無いと終わりが分からず、完全自動はそこで止まる）。終わったら、保存できた LoRA・loss の NaN・ログの最後が出る。待つ側が途中で切れたら `python scripts/wait_train.py projects/<T> --name <T>_v1` で待ち直す（学習そのものは続いている）。ログは `train/out/<name>.log`。名前は毎回新しくする（同じ名前の出力があると止まる）。
 4. 目安：38枚×repeats 10×10 epoch（3800 ステップ）。作者の PC（VRAM 16GB・RTX 50 シリーズ）では約1.9秒/ステップ・ピーク VRAM 7GB で、サンプル込み約2時間15分（PC で変わる）。
-   - **手順を試すだけの短い学習**：`make_train_config.py --repeats 1` と `start_train.py --epochs 2`（38枚なら76ステップ。準備とサンプル込みで10分ほど。別の PC の試しで約9分）。変換と評価は `--epochs 1,2` にする。キャラはまだほとんど出ないので、似ていなくても手順の確かめと割り切る。
+   - **手順を試すだけの短い学習**：`make_train_config.py --repeats 1` と `start_train.py --epochs 2`（38枚なら76ステップ。準備とサンプル込みで10分ほど）。変換と評価は `--epochs 1,2` にする。キャラはまだほとんど出ないので、似ていなくても手順の確かめと割り切る。
 5. 見守り：`<sd_scripts_python> <sd_scripts_dir>/tools/run_control_cli.py projects/<T>/train/out/<name>_run status`（起動から数分は、モデルを読んでいて status.json がまだ無い。「not found」と出ても待てばよい）。ログは進み具合を上書きで書くので、読むときは `tr '\r' '\n'` を通す。Claude Code は epoch ごとに `python scripts/train_samples_sheet.py projects/<T> projects/<T>/sheets/samples_e<N>.png --epoch N` で5枚を見ておく（序盤は色が全体に広がる・中盤で髪型が揺れる、などは普通に起きる）。際どいサンプルが出ていたら見せない。
    - **途中経過を見たくない人**（既定）：伝えるのは「始めた（終わる見込みの時刻）」「終わった」と、困ったときだけ（エラーで止まった・loss が NaN・最後まで似ない）。
    - **途中経過を見たい人**：epoch ごとに変化を短く報告し、終わったら `train_samples_sheet.py projects/<T> projects/<T>/sheets/samples_progress.png --progress 0,1` で学習前から最後までの変化を1枚にする。
