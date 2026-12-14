@@ -119,7 +119,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
    python scripts/gen_jobs.py projects/<T>/eval/epochs/jobs.json projects/<T>/eval/epochs/gen
    python scripts/eval_sheet.py projects/<T>/eval/epochs
    ```
-4. 判定の見方は [references/evaluation.md](references/evaluation.md)。トリガーだけで小物まで出るか、いつもの服が服の名前タグで出るか、学習にない服に替えられるか、トリガーなしで漏れていないか。短い学習で決め手が無いときは、最後の epoch にする。
+4. 判定の見方は [references/evaluation.md](references/evaluation.md)。トリガーだけで小物まで出るか、いつもの服が服の名前タグで出るか、学習にない服に替えられるか、トリガーなしで漏れていないか。短い学習で決め手が無いときは、最後の epoch にする。漏れがどの epoch でも出るときは、選んだ epoch で強さ比べ（`--weights 0.6,0.8,1`、出力は `eval/weights`）をして、混ぜるときの強さを決める。
 5. 伝え方は途中経過を見たいかで分ける。
    - **見たくない人**：Claude Code が epoch を選び、「どのファイルを・どう呼ぶか（`<lora:…:1>`、トリガー、服の名前タグ）」と、選んだ epoch の絵（トリガーだけ・いつもの服の数枚）と、使うときの注意（漏れがあるなら「ほかのキャラと混ぜるときは強さを下げる」など）を短く伝える。比較の一覧は、聞かれたら出す。
    - **見たい人**：比較の一覧（行＝LoRA なし・各 epoch）を全部送り、epoch ごとの違いと選んだ理由を書く。

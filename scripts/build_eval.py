@@ -7,6 +7,8 @@
         P1main   トリガー＋いつもの服の名前（全身） 服の名前タグが効くか
         P2unseen トリガー＋学習にない服          服を替えられるか
         P3notrig トリガーなし                   キャラが漏れていないか
+  python scripts/build_eval.py <プロジェクト> --name <学習の名前> --epochs 10 --weights 0.6,0.8,1
+      強さ比べ：同じ4つのプロンプトを強さごとに並べる → eval/weights/（epoch 比べの画像は上書きしない）
   python scripts/build_eval.py <プロジェクト> --name <学習の名前> --test-a --epoch 10
       作者の note「キャラLoRAは35枚でも作れる？」と同じ4つのテスト → eval/test_a/
         ② 基本再現：トリガーだけ／特徴タグを足す（LoRA あり・なし、上半身と全身）
@@ -36,11 +38,13 @@ ap.add_argument("--name", required=True)
 ap.add_argument("--epochs", default="")
 ap.add_argument("--test-a", action="store_true")
 ap.add_argument("--epoch", type=int, default=10)
-ap.add_argument("--weight", default="1")
+ap.add_argument("--weights", default="1", help="LoRA の強さ（カンマ区切り）。1 以外を入れると eval/weights/ に出す")
 a = ap.parse_args()
 P = Project(a.project)
 T, H, NEG = P.trigger, P.head, P.safe_negative  # LoRA なし・トリガーだけの行は服を書かないので際どいタグも消す
-lora = lambda e: f" <lora:{a.name}_e{e:02d}_comfy:{a.weight}>"  # noqa: E731
+weights = [x.strip() for x in a.weights.split(",") if x.strip()]
+lora = lambda e, w=weights[0]: f" <lora:{a.name}_e{e:02d}_comfy:{w}>"  # noqa: E731
+wsfx = lambda w: "" if weights == ["1"] else f"_w{w}"  # noqa: E731  強さ比べのときだけ名前に強さを付ける
 jobs, sheets = [], {}
 
 
@@ -61,10 +65,11 @@ if a.epochs:
         add(f"{key}_none", body, w, h)
         rows = [[f"{key}_none", "LoRAなし"]]
         for e in eps:
-            add(f"{key}_e{e:02d}", body, w, h, lora(e))
-            rows.append([f"{key}_e{e:02d}", f"e{e:02d}"])
+            for wt in weights:
+                add(f"{key}_e{e:02d}{wsfx(wt)}", body, w, h, lora(e, wt))
+                rows.append([f"{key}_e{e:02d}{wsfx(wt)}", f"e{e:02d}" + (f" ×{wt}" if wsfx(wt) else "")])
         sheets[f"{key}_{title}"] = rows
-    out = P.p("eval", "epochs")
+    out = P.p("eval", "epochs" if weights == ["1"] else "weights")
 
 if a.test_a:
     e, FEAT, M = a.epoch, P.feature_tags(), P.outfit_name_tag()
