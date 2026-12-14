@@ -24,7 +24,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import Project, load_json, save_json  # noqa: E402
+from common import Project, load_json, outfit_tags, save_json  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("project")
@@ -74,8 +74,7 @@ for s in sel:
         parts.append(P.outfit_name_tag())
     parts.append(gen[s["id"]])
     if t["outfit"] != "main":
-        cap_tags = o.get("caption", o["tags"])
-        parts.append(cap_tags.get(t["dist"]) or cap_tags["upper"])
+        parts.append(outfit_tags(o.get("caption", o["tags"]), t))
     cap = ", ".join(parts)
     check(cap)
     stem = os.path.splitext(s["file"])[0]

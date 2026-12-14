@@ -44,7 +44,7 @@ ComfyUI だけの環境や、SDXL など別のモデルの LoRA は試してい�
 ## はじめ方
 
 > **⚠ Forge Neo は `--api` を付けて起動してください。** このリポジトリは Forge Neo に API で生成を頼みます。普通に起動しただけでは画面は使えても API が無く、生成が始まりません。
-> - 普通の Forge Neo：`webui-user.bat` の `set COMMANDLINE_ARGS=` を `set COMMANDLINE_ARGS=--api` にする
+> - 普通の Forge Neo：`webui-user.bat` の `set COMMANDLINE_ARGS=` を `set COMMANDLINE_ARGS=--api` にする（`webui-user.bat` を写して名前を変えた bat で起動しているなら、その bat の同じ行）
 > - かんたん導入版（EasyForgeNeo）：`ForgeNeo.bat` の `set COMMANDLINE_ARGS=...` の行に `--api` を足す
 > - 寝ている間に動かす（完全自動）なら、さらに `--api-server-stop` も足す（Claude Code が学習の前に閉じて、後で起動し直せるように）
 > - 確かめ方：ブラウザで `http://127.0.0.1:<ポート>/docs` を開いて、API の一覧が出れば OK

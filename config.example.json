@@ -8,8 +8,9 @@
  "forge_lora_dir": "<Forge Neo のフォルダ>/models/Lora",
  "sd_scripts_dir": "<sd-scripts のフォルダ>",
  "sd_scripts_python": "",
- "anima_model": "<モデルのフォルダ>/anima-base-v1.0.safetensors",
- "qwen3": "<モデルのフォルダ>/qwen_3_06b_base.safetensors",
- "vae": "<モデルのフォルダ>/qwen_image_vae.safetensors",
+ "_anima_model": "3つのファイルのフルパス。普通の Forge Neo なら models/Stable-diffusion・models/text_encoder・models/VAE に分かれている。置き場所は入れ方で違うので、実際のファイルを探して書く",
+ "anima_model": "<Forge Neo のフォルダ>/models/Stable-diffusion/anima-base-v1.0.safetensors",
+ "qwen3": "<Forge Neo のフォルダ>/models/text_encoder/qwen_3_06b_base.safetensors",
+ "vae": "<Forge Neo のフォルダ>/models/VAE/qwen_image_vae.safetensors",
  "gen": {"steps": 30, "cfg_scale": 4, "sampler_name": "ER SDE", "scheduler": "beta"}
 }

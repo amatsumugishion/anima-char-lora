@@ -14,9 +14,10 @@
   "main": {
    "name": "<服の種類の言葉。例 yukata・dress・hoodie>",
    "_説明": "いつもの服。学習画像の7割。キャプションでは <トリガー> (<name>) の名前タグだけになる",
-   "tags": {"face": "<襟元まで>", "upper": "<胸元まで>", "full": "<足元まで>"},
+   "tags": {"face": "<襟元まで>", "upper": "<胸元まで>", "full": "<足元まで>", "full_back": "<後ろ姿の全身用。前側の物を外す（任意）>"},
    "sentence": "<服の英文1文>",
-   "sentence_face": "<顔アップ用の短い英文（任意）>"
+   "sentence_face": "<顔アップ用の短い英文（任意）>",
+   "sentence_upper": "<上半身用の英文。下半身の服を書かない（任意）>"
   },
   "alt1": {"name": "<ほかの服1>", "tags": {"face": "", "upper": "", "full": ""}, "sentence": ""},
   "alt2": {"name": "<ほかの服2>", "tags": {"upper": "", "full": ""}, "sentence": ""},

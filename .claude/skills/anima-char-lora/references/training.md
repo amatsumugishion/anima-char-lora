@@ -1,12 +1,23 @@
 # 学習（sd-scripts v0.13.1 以降）
 
+## 入れ方
+
+別の PC で通った並び（約3分・venv 7.6GB。`<sd>` は入れるフォルダ。Python 3.10 が要るので `py -0p` で入っているかを先に見る）。導入は大きな書き込みなので、ユーザーの許可を取ってから。clone の後、`git -C <sd> describe --tags` で v0.13.1 以降かを見る。`<-e . を外した requirements.txt>` は、`requirements.txt` から `-e .` の行を消して scratchpad などに書いたもの（下の落とし穴）。
+
+```
+git clone https://github.com/kohya-ss/sd-scripts <sd>
+py -3.10 -m venv <sd>/venv
+<sd>/venv/Scripts/python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+<sd>/venv/Scripts/python -m pip install -r <-e . を外した requirements.txt>
+<sd>/venv/Scripts/python -m pip install -e <sd>
+```
+
 ## 入れ方の落とし穴
 
 - `requirements.txt` の最後の `-e .` は「pip を実行したフォルダ」を指す。sd-scripts のフォルダに移らずに `pip install -r <フルパス>/requirements.txt` すると、今いるフォルダを入れようとして全部が失敗する（`does not appear to be a Python project`）。
   - 対処：`-e .` の行を外したファイルで入れてから、`pip install -e <sd-scripts のフルパス>` で本体を入れる。
 - RTX 50 シリーズは PyTorch 2.8.0 ＋ CUDA 12.8 以降（sd-scripts の README）。確かめた組み合わせは Python 3.10.6・torch 2.8.0+cu128（合計 7.7GB）。
 - `accelerate config` は要らない。単一 GPU なら `python anima_train_network.py` を直接起動すればよい。
-- 導入は大きな書き込みなので、ユーザーの許可を取ってから。
 
 ## 既定の設定（start_train.py）
 

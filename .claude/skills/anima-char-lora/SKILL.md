@@ -39,7 +39,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
    - 下の3で完全自動を選んだら、`forge_start`（起動の1行）も書き、`python scripts/forge_ctl.py stop` → `start` を一度通して確かめる（full_auto.md の3章）。
 3. **最初に聞くのは2つだけ**。
    - **進め方**：「確認しながら」か「**完全自動**」（キャラだけ決めて、あとは Claude Code が決める。寝ている間に動かせる）か。
-   - **トリガー**：自分で決めるか、Claude Code に決めてもらうか。決めてもらうなら、キャラの名前から小文字・アンダースコア区切りの1語（例 `sunohara_saku`）を作り、既存のタグ・作品名と重ならないものにして伝える。重ならないかは Danbooru のタグ検索 `https://danbooru.donmai.us/tags.json?search[name_matches]=<トリガー>` が空（`[]`）かで確かめる（`<名字>*`・`*<名前>*` も見て、似た名前があれば伝える）。
+   - **トリガー**：自分で決めるか、Claude Code に決めてもらうか。決めてもらうなら、キャラの名前から小文字・アンダースコア区切りの1語（例 `sunohara_saku`）を作り、既存のタグ・作品名と重ならないものにして伝える。重ならないかは Danbooru のタグ検索 `https://danbooru.donmai.us/tags.json?search[name_matches]=<トリガー>` が空（`[]`）かで確かめる（`<名字>*`・`*<名前>*` も見て、似た名前があれば伝える）。curl で引くときは `-g` を付ける（付けないと `[ ]` が URL の連番として扱われて何も返らない。重なりなしは、空の出力でなく `[]` の2文字が返る）。
    - **確認しながら**：下の「その工程で聞くこと」は、最初にまとめて聞かず、その工程に入るときに聞く（そのときの結果を見て決められるように）。
    - **完全自動**：[references/full_auto.md](references/full_auto.md) に従う。そこの「既定値の表」をここで1回だけ見せて、変えたい所だけ聞き、許可もまとめてもらう。**自動に入ったら、終わるまでユーザーに質問しない**（決め方が無い場面も full_auto.md で決める）。
 
@@ -61,7 +61,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
 ## 1. 構図表と試しの生成
 
 - 構図は `templates/compositions_38.json`（顔アップ8・上半身12・全身18、後ろ姿あり、いつもの服27。各行の `intent` が狙い）。プロンプトの組み立て（見えない物は書かない）の理由は [references/dataset_design.md](references/dataset_design.md)。変えるときは `projects/<トリガー>/compositions.json` にコピーして直す。
-- **キャラが変わったら構図表を見直す**（作例のキャラ向けの物が残っている）。見る所：季節・服に結び付いた小物と場面（全12 うちわ・全18 提灯は浴衣向け）、ほかの服を割り振った構図の場所（顔02・上08・全07・全11 は教室＝制服向け）、顔の小物と手のポーズ（メガネ・お面があると、手を上げる構図で手が顔へ行く。[dataset_design.md](references/dataset_design.md) の4章）。
+- **キャラが変わったら構図表を見直す**（作例のキャラ向けの物が残っている）。見る所：季節・服に結び付いた小物と場面（全12 うちわ・全18 提灯は浴衣向け）、ほかの服を割り振った構図の場所（顔02・上08・全07・全11 は教室＝制服向け）、頭・顔の小物と手のポーズ（メガネ・お面・動物の耳があると、手を上げる構図で手が頭へ行く。[dataset_design.md](references/dataset_design.md) の4章）。
 - `python scripts/build_jobs.py projects/<T> --name try1 --per 1 --step 1 --seed-base 3000` → `python scripts/gen_jobs.py projects/<T>/jobs/try1.json projects/<T>/try1` で38枚。
 - **全部見る。** 一覧は距離ごとに `python scripts/grid.py projects/<T>/try1 projects/<T>/sheets/try1_顔.png --only 顔`（`上`・`全` も）。構図どおりか、見えない特徴を描こうとして構図が崩れていないか（後ろ姿が振り返る等）。
   - **構図の崩れ**（プロンプトのせいで狙いが出ない：後ろ姿が振り返る、手を上げる構図で手が顔へ行く）は、構図タグか `hide`/`dists` を直して試し直す。
@@ -83,7 +83,7 @@ description: Anima（anima-base）のキャラ LoRA を、学習画像の生成 
   - 保存：Chrome・Edge は保存先を聞くので、プロジェクトのフォルダを選んで上書きしてもらう。ほかのブラウザはダウンロードフォルダに入る。
   - ユーザーが「保存した」と言ったら、`projects/<T>/selection.json` の更新時刻を見る。古いままなら、ダウンロードフォルダの一番新しい `selection*.json`（同じ名前があると `selection (1).json` になる）を探し、中の `id` が構図表と合うか確かめてからプロジェクトへ移す。
 - **全部弱い構図があったら、確認しながらのときは勝手に妥協も作り直しもせず聞く**（完全自動は full_auto.md の決め方）。構図の ID・弱い理由（例：毛先の色が出ない）・候補の一覧を見せて、次から選んでもらう。おすすめは作り直し（学習素材の質を優先）。
-  1. seed を足して作り直す（何枚足すか。既定12枚）：`build_jobs.py --name redo --only <ID,...> --start-k <前の枚数> --per 12`。色が混ざるなら `--extra-neg "brown hair, grey hair"` なども提案する。
+  1. seed を足して作り直す（何枚足すか。既定12枚）：`build_jobs.py --name redo --only <ID,...> --start-k <前の枚数> --per 12` → `gen_jobs.py projects/<T>/jobs/redo.json projects/<T>/gen`（本番と同じ `gen/` に足す。seed が違うので名前はぶつからない。make_dataset.py は `gen/` から写す）。色が混ざるなら `--extra-neg "brown hair, grey hair"` なども提案する。
   2. 今の候補から一番ましなものを選ぶ（気になる点を記録に残す）。
   3. 構図を変える（compositions.json を直す）。
 - 人が「作り直したい」に印を付けた構図（`redo: true`）も同じ。make_dataset.py は、選んでいない・作り直しの構図が残っていると止まる。

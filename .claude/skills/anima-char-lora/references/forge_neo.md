@@ -19,9 +19,9 @@
 
 - 確かめ方：`curl -s <forge_url>/sdapi/v1/options` が JSON を返すか。ブラウザで `<forge_url>/docs` を開いて API の一覧が出るかでもよい。
 - 足し方（起動用の bat の `COMMANDLINE_ARGS` に足す）：
-  - 普通の Forge Neo：`webui-user.bat` の `set COMMANDLINE_ARGS=` を `set COMMANDLINE_ARGS=--api` にする。
+  - 普通の Forge Neo：`webui-user.bat` の `set COMMANDLINE_ARGS=` を `set COMMANDLINE_ARGS=--api` にする。`webui-user.bat` を写して名前を変えた bat で起動している人も多いので、ユーザーがふだん起動に使っている bat を聞いて、その中の `COMMANDLINE_ARGS` を見る。
   - かんたん導入版（EasyForgeNeo）：`ForgeNeo.bat` の `set COMMANDLINE_ARGS=...` の行に `--api` を足す。
-- 完全自動で閉じる・起動し直すなら、`--api-server-stop` も足す（`/sdapi/v1/server-kill` で閉じられるようになる）。
+- 完全自動で閉じる・起動し直すなら、`--api-server-stop` も足す（`/sdapi/v1/server-kill` で閉じられるようになる）。これが無い起動では、`forge_ctl.py stop` に `--force`（窓ごと閉じる）が要る。`--force` はユーザーが開いた Forge Neo には許可を取ってから。
 - ポート：普通は 7860、EasyForgeNeo の例は `--port 7861`。A1111 も 7860 を使うので、`config.json` の `forge_url` と合わせる。
 
 ## 起動・終了を Claude Code からする（scripts/forge_ctl.py）
@@ -33,10 +33,11 @@
   ```
   chcp 65001 >NUL & set "COMMANDLINE_ARGS=--port 7861 --api --api-server-stop --uv" & set "PYTHON=<forge>\sd-webui-forge-neo\venv\Scripts\python.exe" & set "VENV_DIR=<forge>\sd-webui-forge-neo\venv" & set "PATH=<forge>\EasyTools\Uv\env;%PATH%" & cd /d <forge>\sd-webui-forge-neo & call <forge>\sd-webui-forge-neo\webui.bat
   ```
-- 普通の Forge Neo（試していない。まず `forge_ctl.py start` で1回確かめる）：
+- 普通の Forge Neo（別の PC で確かめた。`<forge>` は `webui.bat` のあるフォルダ。ふだんの起動の bat にほかの引数（`--port 7861`・`--reserve-vram 2` など）があれば、そのまま写す）：
   ```
-  set "COMMANDLINE_ARGS=--api --api-server-stop" & cd /d <forge> & call <forge>\webui.bat
+  set "COMMANDLINE_ARGS=--api --api-server-stop --port 7861" & cd /d "<forge>" & call "<forge>\webui.bat"
   ```
+  - パスに空白があれば `"` で囲む（JSON では `\"`）。
 - 起動は2回目以降20秒ほど（初回やモデルを替えた後は3分ほど）。起動中の llama-cpp-python の警告は本体に影響しない。
 - `webui.bat` は Python が終わると `pause` で止まるので、`forge_ctl.py start` で開いた窓は `stop` のときに一緒に閉じる（記録は `.forge_ctl.pid`）。
 - Forge Neo を閉じたり起動し直したりすると、開いていたブラウザのタブに「Connection to backend API service failed」（拡張機能 prompt-all-in-one）などが出る。サーバーが止まった・替わっただけなので、タブを再読み込みすれば直る。

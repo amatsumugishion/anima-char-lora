@@ -127,6 +127,13 @@ class Project:
         return self.char.get("feature_prompt") or ", ".join(f["tags"] for f in self.char["features"])
 
 
+def outfit_tags(tags, row):
+    """服のタグ（距離ごと）から、その構図で使う1つを選ぶ。後ろ姿は <距離>_back があればそれ。無い距離は upper。"""
+    if row.get("flag") == "back" and tags.get(row["dist"] + "_back"):
+        return tags[row["dist"] + "_back"]
+    return tags.get(row["dist"]) or tags["upper"]
+
+
 def font(size, bold=True):
     from PIL import ImageFont
     names = ["C:/Windows/Fonts/meiryob.ttc" if bold else "C:/Windows/Fonts/meiryo.ttc",

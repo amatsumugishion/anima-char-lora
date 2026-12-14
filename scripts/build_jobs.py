@@ -15,6 +15,8 @@
   品質タグ, 1girl, solo, 特徴タグ（その距離・向きで見えるものだけ）, 服のタグ（距離ごと）, 構図タグ. 特徴と服の英文
   - feature の dists：その距離でだけ書く（例：毛先は顔アップでは写らない）
   - feature の hide：構図の flag がこれなら書かない（back＝後ろ姿で目を書かない、nopupil＝真横などで瞳孔の形を書かない）
+  - 服の英文は sentence_<距離>（sentence_face・sentence_upper・sentence_full）があればそれ、無ければ sentence
+  - 服のタグは、後ろ姿（flag back）で tags の <距離>_back（upper_back・full_back）があればそれを使う
 """
 import argparse
 import os
@@ -22,7 +24,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ROOT, Project, load_json, save_json  # noqa: E402
+from common import ROOT, Project, load_json, outfit_tags, save_json  # noqa: E402
 
 SIZE = {"face": (1024, 1024), "upper": (1024, 1024), "full": (832, 1216)}
 DJ = {"face": "顔アップ", "upper": "上半身", "full": "全身"}
@@ -58,8 +60,8 @@ def prompt_for(r):
         if f.get("sentence"):
             sents.append(f["sentence"])
     o = P.outfit(r["outfit"])
-    tags.append(o["tags"].get(r["dist"]) or o["tags"]["upper"])
-    sents.append(o.get("sentence_face", o["sentence"]) if r["dist"] == "face" else o["sentence"])
+    tags.append(outfit_tags(o["tags"], r))
+    sents.append(o.get("sentence_" + r["dist"], o["sentence"]))
     return f"{P.head}, " + ", ".join(tags) + ", " + r["comp"] + ". " + " ".join(sents)
 
 

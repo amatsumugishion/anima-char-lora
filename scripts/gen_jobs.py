@@ -22,6 +22,12 @@ cfg = load_config()
 url = cfg["forge_url"].rstrip("/") + "/sdapi/v1/txt2img"
 g = {"steps": 30, "cfg_scale": 4, "sampler_name": "ER SDE", "scheduler": "beta", **cfg.get("gen", {})}
 jobs = load_json(jobs_path)
+if not dry:
+    try:
+        urllib.request.urlopen(cfg["forge_url"].rstrip("/") + "/sdapi/v1/options", timeout=30)
+    except Exception as e:
+        raise SystemExit(f"Forge Neo の API が答えない（{cfg['forge_url']}）：{e}\n"
+                         "起動していないか、--api なしで起動した。forge_start を書いてあれば python scripts/forge_ctl.py start で起動できる")
 os.makedirs(out, exist_ok=True)
 done = 0
 for j in jobs:
